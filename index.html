@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6366f1">
+    <title>PDF Merkezi - Dijital Belge Yönetiminde Yeni Standart</title>
+    <meta name="description" content="Tarayıcınızda çalışan güvenli PDF araçları. Dosyalarınız asla sunucuya yüklenmez. PDF birleştir, böl, sıkıştır, dönüştür - Tamamen ücretsiz!">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container-wide">
+            <div class="header-content">
+                <div class="logo" onclick="location.reload()">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>PDF<strong>Merkezi</strong></span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="main-nav">
+                    <a href="#" class="nav-link active" data-category="all">
+                        <i class="fas fa-th"></i> Tümü
+                    </a>
+                    <a href="#" class="nav-link" data-category="merge">
+                        <i class="fas fa-layer-group"></i> Birleştir
+                    </a>
+                    <a href="#" class="nav-link" data-category="convert">
+                        <i class="fas fa-exchange-alt"></i> Dönüştür
+                    </a>
+                    <a href="#" class="nav-link" data-category="optimize">
+                        <i class="fas fa-compress"></i> Optimize
+                    </a>
+                    <a href="#" class="nav-link" data-category="edit">
+                        <i class="fas fa-edit"></i> Düzenle
+                    </a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="daily-limit">
+                        <i class="fas fa-bolt"></i>
+                        <span id="remaining-uses">20</span>/20
+                    </div>
+                    <button class="btn-upgrade" onclick="openUpgradeModal()">
+                        <i class="fas fa-crown"></i>
+                        <span class="btn-text">PRO</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="container-wide">
+            <div class="hero-content">
+                <h1 class="hero-title">Dijital Belge Yönetiminde Yeni Standart: <span class="gradient-text">Hız ve Gizlilik</span></h1>
+                <p class="hero-subtitle">Dosyalarınız tarayıcınızda işlenir, asla sunucuya yüklenmez. Modern web teknolojileri ile güvenli, hızlı ve ücretsiz PDF çözümleri.</p>
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <strong>100% Güvenli</strong>
+                            <span>Client-side teknoloji</span>
+                        </div>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-infinity"></i>
+                        <div>
+                            <strong>Günde 20 İşlem</strong>
+                            <span>Ücretsiz kullanım</span>
+                        </div>
+                    </div>
+                    <div class="hero-feature">
+                        <i class="fas fa-rocket"></i>
+                        <div>
+                            <strong>Anında İşlem</strong>
+                            <span>Program indirmeye gerek yok</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Space - Top -->
+    <div class="ad-space">
+        <div class="ad-placeholder">
+            <i class="fas fa-ad"></i>
+            <span>Reklam Alanı</span>
+        </div>
+    </div>
+
+    <!-- Main Page -->
+    <main class="main-page" id="main-page">
+        <div class="container-wide">
+            <!-- Tools Grid -->
+            <section class="tools-section">
+                <h2 class="section-title">PDF Araçları</h2>
+                <div class="tools-grid" id="tools-grid">
+                    <!-- Tools will be dynamically filtered -->
+                    
+                    <!-- MERGE CATEGORY -->
+                    <div class="tool-card" data-category="merge" onclick="openTool('merge')">
+                        <div class="tool-icon red">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>PDF Birleştir</h3>
+                        <p>Birden fazla PDF dosyasını tek dosyada birleştirin</p>
+                    </div>
+
+                    <!-- CONVERT CATEGORY -->
+                    <div class="tool-card" data-category="convert" onclick="openTool('pdf-to-jpg')">
+                        <div class="tool-icon yellow">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <h3>PDF → JPG</h3>
+                        <p>PDF sayfalarını yüksek kaliteli JPG resimlerine dönüştürün</p>
+                    </div>
+
+                    <div class="tool-card" data-category="convert" onclick="openTool('jpg-to-pdf')">
+                        <div class="tool-icon yellow">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <h3>JPG → PDF</h3>
+                        <p>JPG resimlerini tek PDF dosyasında birleştirin</p>
+                    </div>
+
+                    <div class="tool-card" data-category="convert" onclick="openTool('pdf-to-word')">
+                        <div class="tool-icon blue">
+                            <i class="fas fa-file-word"></i>
+                        </div>
+                        <h3>PDF → Word</h3>
+                        <p>PDF dosyalarını düzenlenebilir Word belgelerine dönüştürün</p>
+                    </div>
+
+                    <div class="tool-card" data-category="convert" onclick="openTool('word-to-pdf')">
+                        <div class="tool-icon blue">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3>Word → PDF</h3>
+                        <p>Word belgelerini PDF formatına çevirin</p>
+                    </div>
+
+                    <div class="tool-card" data-category="convert" onclick="openTool('pdf-to-excel')">
+                        <div class="tool-icon green">
+                            <i class="fas fa-file-excel"></i>
+                        </div>
+                        <h3>PDF → Excel</h3>
+                        <p>PDF tablolarını Excel elektronik tablolarına aktarın</p>
+                    </div>
+
+                    <div class="tool-card" data-category="convert" onclick="openTool('excel-to-pdf')">
+                        <div class="tool-icon green">
+                            <i class="fas fa-table"></i>
+                        </div>
+                        <h3>Excel → PDF</h3>
+                        <p>Excel dosyalarını PDF'e dönüştürün</p>
+                    </div>
+
+                    <div class="tool-card" data-category="convert" onclick="openTool('pdf-to-ppt')">
+                        <div class="tool-icon orange">
+                            <i class="fas fa-file-powerpoint"></i>
+                        </div>
+                        <h3>PDF → PowerPoint</h3>
+                        <p>PDF'i düzenlenebilir PowerPoint sunumuna çevirin</p>
+                    </div>
+
+                    <div class="tool-card" data-category="convert" onclick="openTool('ppt-to-pdf')">
+                        <div class="tool-icon orange">
+                            <i class="fas fa-presentation"></i>
+                        </div>
+                        <h3>PowerPoint → PDF</h3>
+                        <p>PowerPoint sunumlarını PDF'e dönüştürün</p>
+                    </div>
+
+                    <!-- EDIT CATEGORY -->
+                    <div class="tool-card" data-category="edit" onclick="openTool('split')">
+                        <div class="tool-icon orange">
+                            <i class="fas fa-scissors"></i>
+                        </div>
+                        <h3>PDF Böl</h3>
+                        <p>PDF'i sayfa numaralarına göre ayrı dosyalara bölün</p>
+                    </div>
+
+                    <div class="tool-card" data-category="edit" onclick="openTool('rotate')">
+                        <div class="tool-icon purple">
+                            <i class="fas fa-redo"></i>
+                        </div>
+                        <h3>PDF Döndür</h3>
+                        <p>PDF sayfalarını 90°, 180° veya 270° döndürün</p>
+                    </div>
+
+                    <div class="tool-card" data-category="edit" onclick="openTool('watermark')">
+                        <div class="tool-icon pink">
+                            <i class="fas fa-droplet"></i>
+                        </div>
+                        <h3>Filigran Ekle</h3>
+                        <p>PDF'e metin veya resim filigran ekleyin</p>
+                    </div>
+
+                    <div class="tool-card" data-category="edit" onclick="openTool('page-numbers')">
+                        <div class="tool-icon indigo">
+                            <i class="fas fa-hashtag"></i>
+                        </div>
+                        <h3>Sayfa Numarası</h3>
+                        <p>PDF sayfalarına otomatik numara ekleyin</p>
+                    </div>
+
+                    <div class="tool-card" data-category="edit" onclick="openTool('unlock')">
+                        <div class="tool-icon red">
+                            <i class="fas fa-unlock"></i>
+                        </div>
+                        <h3>Kilit Kaldır</h3>
+                        <p>Şifreli PDF dosyalarının korumasını kaldırın</p>
+                    </div>
+
+                    <div class="tool-card" data-category="edit" onclick="openTool('protect')">
+                        <div class="tool-icon teal">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>PDF Koruma</h3>
+                        <p>PDF dosyanıza şifre ile güvenlik ekleyin</p>
+                    </div>
+
+                    <div class="tool-card" data-category="edit" onclick="openTool('delete-pages')">
+                        <div class="tool-icon red">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                        <h3>Sayfa Sil</h3>
+                        <p>İstenmeyen sayfaları PDF'den kaldırın</p>
+                    </div>
+
+                    <div class="tool-card" data-category="edit" onclick="openTool('sign')">
+                        <div class="tool-icon blue">
+                            <i class="fas fa-signature"></i>
+                        </div>
+                        <h3>PDF İmzala</h3>
+                        <p>PDF dosyanıza dijital imza ekleyin</p>
+                    </div>
+
+                    <!-- OPTIMIZE CATEGORY -->
+                    <div class="tool-card" data-category="optimize" onclick="openTool('compress')">
+                        <div class="tool-icon green">
+                            <i class="fas fa-file-archive"></i>
+                        </div>
+                        <h3>PDF Sıkıştır</h3>
+                        <p>PDF boyutunu %70'e kadar küçültün</p>
+                    </div>
+
+                    <div class="tool-card" data-category="optimize" onclick="openTool('repair')">
+                        <div class="tool-icon purple">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <h3>PDF Onar</h3>
+                        <p>Bozuk PDF dosyalarını onarın</p>
+                    </div>
+
+                    <div class="tool-card" data-category="optimize" onclick="openTool('ocr')">
+                        <div class="tool-icon purple">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>OCR PDF</h3>
+                        <p>Taranmış PDF'leri aranabilir metin haline getirin</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ad Space - Middle -->
+            <div class="ad-space">
+                <div class="ad-placeholder">
+                    <i class="fas fa-ad"></i>
+                    <span>Reklam Alanı</span>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <section class="about-section" id="about">
+                <div class="about-content">
+                    <h2>Neden Farklıyız?</h2>
+                    <p class="about-lead">PDF Merkezi, karmaşık belge işlemlerini herkes için erişilebilir, hızlı ve en önemlisi güvenli hale getirmek amacıyla kurulmuş yeni nesil bir web platformudur.</p>
+                    
+                    <div class="about-grid">
+                        <div class="about-feature">
+                            <div class="about-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Client-Side Teknoloji</h3>
+                            <p>Diğer popüler araçların çoğu, dosyalarınızı işlemek için kendi sunucularına yükler. Bu durum hem zaman kaybına hem de gizlilik endişelerine yol açabilir. PDF Merkezi'nde ise dosyanız bilgisayarınızdan veya telefonunuzdan asla dışarı çıkmaz.</p>
+                        </div>
+                        
+                        <div class="about-feature">
+                            <div class="about-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3>Modern Web Teknolojileri</h3>
+                            <p>WebAssembly ve Modern JavaScript kullanarak dosyalarınızı kendi cihazınızda işler. Yani bir PDF'i birleştirdiğinizde, küçülttüğünüzde veya dönüştürdüğünüzde işlem tamamen tarayıcınızda gerçekleşir.</p>
+                        </div>
+                        
+                        <div class="about-feature">
+                            <div class="about-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Herkes İçin Erişilebilir</h3>
+                            <p>Öğrencilerden ofis çalışanlarına, mühendislerden hukukçulara kadar herkes; program indirmeden, üyelik zorunluluğu olmadan ve verilerinden endişe etmeden saniyeler içinde işini halledebilir.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Help/FAQ Section -->
+            <section class="faq-section" id="help">
+                <h2>Sıkça Sorulan Sorular</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> PDF Merkezi'ni kullanmak ücretli mi?</h3>
+                        <p>PDF Merkezi'ndeki temel araçların kullanımı tamamen ücretsizdir. Günlük 20 işlem hakkınız vardır. Günlük işleriniz için herhangi bir kredi kartı bilgisi girmenize veya ödeme yapmanıza gerek yoktur.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Dosyalarım sunucularınıza yükleniyor mu?</h3>
+                        <p>Hayır, yüklenmiyor. Bu, PDF Merkezi'nin en büyük özelliğidir. Dosyalarınız tarayıcınızın içinde işlenir. Bizim sunucularımız dosyalarınızı "görmez", "kaydetmez" ve "paylaşmaz". Bu nedenle banka dökümleri veya kişisel veriler içeren belgeler için %100 güvenlidir.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Telefonda veya tablette kullanabilir miyim?</h3>
+                        <p>Evet. PDF Merkezi tüm modern mobil tarayıcılarla (Chrome, Safari, Firefox) uyumludur. Uygulama indirmenize gerek kalmadan iPhone veya Android cihazınızdan PDF birleştirebilir veya dönüştürebilirsiniz.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Büyük boyutlu dosyaları işleyebilir miyim?</h3>
+                        <p>İşlemler tarayıcınızda yapıldığı için performans cihazınızın gücüne (RAM ve İşlemci) bağlıdır. Genellikle 100-200 MB'a kadar olan dosyaları sorunsuz işleyebilirsiniz. Çok daha büyük dosyalar tarayıcınızı yavaşlatabilir.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> PDF Birleştirme işlemi nasıl yapılır?</h3>
+                        <p>Çok basit! "PDF Birleştir" aracını seçin, birleştirmek istediğiniz dosyaları sürükleyip bırakın. Sıralamayı ayarladıktan sonra "Birleştir" butonuna basın ve yeni dosyanızı anında indirin.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3><i class="fas fa-question-circle"></i> Client-Side teknoloji nedir?</h3>
+                        <p>Client-Side (İstemci Tabanlı) teknoloji, işlemin sunucuda değil, sizin tarayıcınızda (Chrome, Edge vb.) yapılması demektir. Yani dosyanız internet kablosundan geçip başka bir ülkedeki bilgisayara gitmez. İşlem tamamen sizin bilgisayarınızın içinde gerçekleşir. Bu, dijital dünyadaki en üst düzey gizlilik standartlarından biridir.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Tool Workspace (Hidden) -->
+    <div class="tool-workspace hidden" id="workspace">
+        <div class="workspace-header">
+            <button class="btn-back" onclick="closeWorkspace()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2 id="workspace-title">PDF Aracı</h2>
+            <button class="btn-close" onclick="closeWorkspace()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="workspace-content" id="workspace-content">
+            <!-- Dynamic content -->
+        </div>
+    </div>
+
+    <!-- Upgrade Modal -->
+    <div class="modal hidden" id="upgrade-modal">
+        <div class="modal-overlay" onclick="closeUpgradeModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeUpgradeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="upgrade-header">
+                <i class="fas fa-crown"></i>
+                <h2>PRO'ya Geçin</h2>
+                <p>Sınırsız kullanım ve premium özelliklerin kilidini açın</p>
+            </div>
+
+            <div class="upgrade-features">
+                <div class="feature-item">
+                    <i class="fas fa-infinity"></i>
+                    <div>
+                        <h4>Sınırsız İşlem</h4>
+                        <p>Günlük limit yok</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-file"></i>
+                    <div>
+                        <h4>Büyük Dosyalar</h4>
+                        <p>500 MB'a kadar</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-bolt"></i>
+                    <div>
+                        <h4>Öncelikli İşlem</h4>
+                        <p>Daha hızlı işleme</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-ad"></i>
+                    <div>
+                        <h4>Reklamsız</h4>
+                        <p>Temiz deneyim</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="upgrade-pricing">
+                <div class="price">₺99<span>/ay</span></div>
+                <p>İlk 7 gün ücretsiz</p>
+            </div>
+
+            <button class="btn-upgrade-full">
+                <i class="fas fa-crown"></i>
+                PRO'ya Geç
+            </button>
+        </div>
+    </div>
+
+    <!-- Limit Warning Modal -->
+    <div class="modal hidden" id="limit-modal">
+        <div class="modal-overlay" onclick="closeLimitModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLimitModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="limit-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Günlük Limitiniz Doldu</h2>
+                <p>Bugün için 20 işlem hakkınızı kullandınız. Yarın tekrar deneyebilir veya PRO'ya geçerek sınırsız kullanım elde edebilirsiniz.</p>
+            </div>
+
+            <div class="limit-reset">
+                <i class="fas fa-clock"></i>
+                <p>Limit <strong id="reset-time">23:45</strong> saatinde sıfırlanacak</p>
+            </div>
+
+            <button class="btn-upgrade-full" onclick="openUpgradeModal(); closeLimitModal();">
+                <i class="fas fa-crown"></i>
+                PRO'ya Geç
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-wide">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PDF Merkezi</span>
+                    </div>
+                    <p>Dijital belge yönetiminde yeni standart: Hız, gizlilik ve kullanım kolaylığı.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Araçlar</h4>
+                        <a href="#" onclick="filterTools('merge')">PDF Birleştir</a>
+                        <a href="#" onclick="filterTools('convert')">PDF Dönüştür</a>
+                        <a href="#" onclick="filterTools('optimize')">PDF Sıkıştır</a>
+                        <a href="#" onclick="filterTools('edit')">PDF Düzenle</a>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Bilgi</h4>
+                        <a href="#about" onclick="scrollToSection('about')">Hakkımızda</a>
+                        <a href="#help" onclick="scrollToSection('help')">Yardım Merkezi</a>
+                        <a href="#help" onclick="scrollToSection('help')">SSS</a>
+                    </div>
+                    
+                    <div class="footer-col">
+                        <h4>Yasal</h4>
+                        <a href="#">Gizlilik Politikası</a>
+                        <a href="#">Kullanım Şartları</a>
+                        <a href="#">GDPR</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 PDF Merkezi. Tüm hakları saklıdır.</p>
+                <p class="security-badge"><i class="fas fa-shield-alt"></i> 100% Güvenli - Client-Side Teknoloji</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="scrollToTop()">
+            <i class="fas fa-home"></i>
+            <span>Ana Sayfa</span>
+        </button>
+        <button class="nav-item" onclick="scrollToSection('about')">
+            <i class="fas fa-info-circle"></i>
+            <span>Hakkımızda</span>
+        </button>
+        <button class="nav-item" onclick="scrollToSection('help')">
+            <i class="fas fa-question-circle"></i>
+            <span>Yardım</span>
+        </button>
+        <button class="nav-item" onclick="openUpgradeModal()">
+            <i class="fas fa-crown"></i>
+            <span>PRO</span>
+        </button>
+    </nav>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
